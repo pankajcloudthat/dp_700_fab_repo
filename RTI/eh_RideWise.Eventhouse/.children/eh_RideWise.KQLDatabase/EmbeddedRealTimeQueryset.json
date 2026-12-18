@@ -1,0 +1,22 @@
+{
+  "queryset": {
+    "version": "1.0.0",
+    "dataSources": [
+      {
+        "id": "d1882413-fb57-49b3-bb93-bad95b706832",
+        "clusterUri": "https://trd-dmv0wsfubjqcu398ty.z1.kusto.fabric.microsoft.com",
+        "type": "Fabric",
+        "databaseItemId": "52329615-a9a6-4ec6-b740-f5a0e439c57a"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "0bbbe635-a708-476b-a07f-64bee1007e8d",
+        "content": "//***********************************************************************************************************\n// Here are two articles to help you get started with KQL:\n// KQL reference guide - https://aka.ms/KQLguide\n// SQL - KQL conversions - https://aka.ms/sqlcheatsheet\n//***********************************************************************************************************\n\n// Use \"take\" to view a sample number of records in the table and check the data.\nBike\n| take 100\n\n// See how many records are in the table.\nBike\n| count\n\n// This query returns the number of ingestions per hour in the given table.\nBike\n| summarize IngestionCount = count() by bin(ingestion_time(), 1m)\n\n\nexplain\nSelect BikepointID, Street from Bike\n\nBike\n| project BikepointID, Street, Neighbourhood, Latitude, Longitude, No_Bikes, No_Empty_Docks, Timestamp\n\n\n\nBike\n| project Street, [\"Number of Empty Docks\"] = No_Empty_Docks\n| take  10\n\n\nBike\n| summarize [\"Total Number of Bikes\"] = sum(No_Bikes) by Neighbourhood\n| project Neighbourhood = case(isempty(Neighbourhood) or isnull(Neighbourhood), \"Unidentified\", Neighbourhood), [\"Total Number of Bikes\"]\n\n\nexplain\nSELECT CASE\n        WHEN Neighbourhood IS NULL OR Neighbourhood = '' THEN 'Unidentified'\n        ELSE Neighbourhood\n    END AS Neighbourhood,\n    SUM(No_Bikes) AS [Total Number of Bikes]\nFROM Bike\nGROUP BY CASE\n        WHEN Neighbourhood IS NULL OR Neighbourhood = '' THEN 'Unidentified'\n        ELSE Neighbourhood\n        END;",
+        "title": "Tab",
+        "dataSourceId": "d1882413-fb57-49b3-bb93-bad95b706832"
+      }
+    ],
+    "querysetType": "Embedded"
+  }
+}

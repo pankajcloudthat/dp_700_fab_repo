@@ -1,0 +1,33 @@
+table 'SQL query 1'
+	lineageTag: 97b2799a-c277-4a39-863c-c0c442eb756a
+
+	column Item
+		dataType: string
+		lineageTag: c53656a9-2fb1-4b87-9f4b-2ac23f0564b8
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revenue
+		dataType: double
+		lineageTag: 8b3772bd-7df7-4617-966c-5f589959e03d
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'SQL query 1' = m
+		mode: directQuery
+		source =
+				let
+				    sqlNativeQuery = Value.NativeQuery(Sql.Database("wxga273sjgoexpfwd4gpb2s57i-vtcy5megiciutovsiacqz4ikpu.datawarehouse.fabric.microsoft.com", "lh_sales"),  "SELECT Item, SUM(Quantity * UnitPrice) AS Revenue
+				FROM sales
+				GROUP BY Item")
+				in
+				    sqlNativeQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,110 @@
+{
+  "schema_version": 93,
+  "flavor": "RTDashboard_Regular",
+  "changeDetection": {
+    "kind": "liveUpdates",
+    "fallbackRefreshRate": "1m",
+    "minRefreshRate": "5m",
+    "minRefreshRate_V2": "5m",
+    "minRefreshRate_V3": "5m"
+  },
+  "tiles": [
+    {
+      "id": "d81f8d26-03fd-4f00-b063-8fa7a82e9b8c",
+      "title": "New Tile",
+      "visualType": "timechart",
+      "pageId": "4d1b1a55-8ad0-4c7d-bafa-621610bd531b",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 9,
+        "height": 7
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "32912300-09dd-4751-ace4-36c995f0f80e"
+      },
+      "visualOptions": {
+        "multipleYAxes": {
+          "base": {
+            "id": "-1",
+            "label": "",
+            "columns": [],
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "yAxisScale": "linear",
+            "horizontalLines": []
+          },
+          "additional": [],
+          "showMultiplePanels": false
+        },
+        "seriesColors": {},
+        "hideLegend": false,
+        "legendLocation": "bottom",
+        "xColumnTitle": "",
+        "xColumn": null,
+        "yColumns": null,
+        "seriesColumns": null,
+        "xAxisScale": "linear",
+        "verticalLine": "",
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "forceAxisTicks": false,
+        "crossFilter": [],
+        "drillthrough": [],
+        "selectedDataOnLoad": {
+          "all": true,
+          "limit": 10
+        }
+      }
+    }
+  ],
+  "baseQueries": [],
+  "parameters": [
+    {
+      "kind": "duration",
+      "id": "2989a733-a3c5-4658-a958-734353831d9d",
+      "displayName": "Time range",
+      "description": "",
+      "beginVariableName": "_startTime",
+      "endVariableName": "_endTime",
+      "defaultValue": {
+        "kind": "dynamic",
+        "count": 1,
+        "unit": "hours"
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "84a0d13a-b859-447f-af59-7cce0043c44a",
+      "kind": "kusto-trident",
+      "name": "eh_RideWise",
+      "clusterUri": "",
+      "databaseArtifactId": "52329615-a9a6-4ec6-b740-f5a0e439c57a",
+      "database": "e439c57a-f5a0-b740-4ec6-a9a652329615",
+      "workspace": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Page 1",
+      "id": "4d1b1a55-8ad0-4c7d-bafa-621610bd531b"
+    }
+  ],
+  "queries": [
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "84a0d13a-b859-447f-af59-7cce0043c44a"
+      },
+      "text": "// This query returns the number of ingestions per hour in the given table.\nBike\n| summarize IngestionCount = count() by bin(ingestion_time(), 1m)\n\n",
+      "id": "32912300-09dd-4751-ace4-36c995f0f80e",
+      "usedVariables": []
+    }
+  ],
+  "embeddedApps": []
+}

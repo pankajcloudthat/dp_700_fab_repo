@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Eventhouse",
+    "displayName": "eh_RideWise",
+    "description": "eh_RideWise"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b7bb5f8a-f169-8244-43a3-e7b03ea5d3ca"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "rpt_order_item_count"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e542e475-fb86-ba37-48a9-6f7ce64c5519"
+  }
+}

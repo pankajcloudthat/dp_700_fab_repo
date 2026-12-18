@@ -1,0 +1,203 @@
+{
+  "schema_version": 93,
+  "flavor": "RTDashboard_Regular",
+  "changeDetection": {
+    "kind": "liveUpdates",
+    "minRefreshRate": "30s",
+    "fallbackRefreshRate": "1m",
+    "minRefreshRate_V2": "30s",
+    "minRefreshRate_V3": "30s"
+  },
+  "tiles": [
+    {
+      "id": "80384a18-5b0c-4e4d-a6b1-f49e5bc8825f",
+      "title": "Bike and Docks",
+      "visualType": "stackedbar",
+      "pageId": "e055a2e1-57b8-4de8-85c6-67e4b75dbce4",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 9,
+        "height": 7
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "bf8da042-a841-4637-b157-4e0e9b099a0c"
+      },
+      "visualOptions": {
+        "multipleYAxes": {
+          "base": {
+            "id": "-1",
+            "label": "",
+            "columns": [],
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "yAxisScale": "linear",
+            "horizontalLines": []
+          },
+          "additional": [],
+          "showMultiplePanels": false
+        },
+        "seriesColors": {},
+        "hideLegend": false,
+        "legendLocation": "bottom",
+        "xColumnTitle": "",
+        "xColumn": "Neighbourhood",
+        "yColumns": [
+          "No_Bikes",
+          "No_Empty_Docks"
+        ],
+        "seriesColumns": null,
+        "xAxisScale": "linear",
+        "verticalLine": "",
+        "crossFilter": [],
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "forceAxisTicks": false,
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "0a91c830-8c11-4eca-9de7-e85065b93830",
+      "title": "Bike Location",
+      "visualType": "map",
+      "pageId": "e055a2e1-57b8-4de8-85c6-67e4b75dbce4",
+      "layout": {
+        "x": 9,
+        "y": 0,
+        "width": 9,
+        "height": 7
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "586725de-3997-4614-8dc3-bf65f6ad001e"
+      },
+      "visualOptions": {
+        "map__latitudeColumn": "Latitude",
+        "map__longitudeColumn": "Longitude",
+        "map__labelColumn": "Neighbourhood",
+        "map__sizeColumn": null,
+        "map__sizeDisabled": false,
+        "map__geoType": "numeric",
+        "map__geoPointColumn": null
+      }
+    }
+  ],
+  "baseQueries": [
+    {
+      "id": "aa0f662d-9304-4d95-877f-b57066fbd0a8",
+      "queryId": "0c641900-59f0-4904-bea3-00b96237b060",
+      "variableName": "base_bike_data"
+    }
+  ],
+  "parameters": [
+    {
+      "kind": "duration",
+      "id": "f0b48c97-3690-4b8c-9c7c-cfa6734e2ab3",
+      "displayName": "Time range",
+      "description": "",
+      "beginVariableName": "_startTime",
+      "endVariableName": "_endTime",
+      "defaultValue": {
+        "kind": "dynamic",
+        "count": 1,
+        "unit": "hours"
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    },
+    {
+      "kind": "string",
+      "id": "b72fbbb2-e668-4620-b2a2-42189da7e187",
+      "displayName": "Neighbourhood",
+      "description": "Choose neighbourhoods",
+      "variableName": "selected_neighbourhoods",
+      "selectionType": "array",
+      "includeAllOption": true,
+      "defaultValue": {
+        "kind": "all"
+      },
+      "dataSource": {
+        "kind": "query",
+        "columns": {
+          "value": "Neighbourhood"
+        },
+        "queryRef": {
+          "kind": "query",
+          "queryId": "16888299-0932-4b3d-b067-449d204f19b5"
+        },
+        "autoReset": true
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "kind": "kusto-trident",
+      "name": "Bike Rental Data",
+      "clusterUri": "",
+      "databaseArtifactId": "52329615-a9a6-4ec6-b740-f5a0e439c57a",
+      "database": "e439c57a-f5a0-b740-4ec6-a9a652329615",
+      "workspace": "00000000-0000-0000-0000-000000000000",
+      "id": "d309ba9f-caa3-498f-ad40-ba1960ad9c7f"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Page 1",
+      "id": "e055a2e1-57b8-4de8-85c6-67e4b75dbce4"
+    },
+    {
+      "name": "Page 2",
+      "id": "27e65c4a-eca1-4a66-8271-5e04fde2c107"
+    }
+  ],
+  "queries": [
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "d309ba9f-caa3-498f-ad40-ba1960ad9c7f"
+      },
+      "text": "base_bike_data\r\n| project Neighbourhood, latest_observation, No_Bikes, No_Empty_Docks\r\n| order by Neighbourhood asc",
+      "id": "bf8da042-a841-4637-b157-4e0e9b099a0c",
+      "usedVariables": [
+        "base_bike_data"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "d309ba9f-caa3-498f-ad40-ba1960ad9c7f"
+      },
+      "text": "base_bike_data\r\n| project Neighbourhood, latest_observation, No_Bikes, Latitude, Longitude\r\n| order by Neighbourhood asc",
+      "id": "586725de-3997-4614-8dc3-bf65f6ad001e",
+      "usedVariables": [
+        "base_bike_data"
+      ]
+    },
+    {
+      "id": "0c641900-59f0-4904-bea3-00b96237b060",
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "d309ba9f-caa3-498f-ad40-ba1960ad9c7f"
+      },
+      "text": "Bike\n    | where ingestion_time() between (ago(30min) .. now())\n    and (isempty(['selected_neighbourhoods']) or Neighbourhood  in (['selected_neighbourhoods']))\n    | summarize latest_observation = arg_max(ingestion_time(), *) by Neighbourhood",
+      "usedVariables": [
+        "selected_neighbourhoods"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "d309ba9f-caa3-498f-ad40-ba1960ad9c7f"
+      },
+      "text": "  Bike\n  | distinct Neighbourhood\n  | order by Neighbourhood asc",
+      "id": "16888299-0932-4b3d-b067-449d204f19b5",
+      "usedVariables": []
+    }
+  ],
+  "embeddedApps": []
+}

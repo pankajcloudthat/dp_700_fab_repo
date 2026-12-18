@@ -1,0 +1,256 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "3b7c9ae5526ef47bf3a3",
+  "displayName": "Page 1",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "autoPageGenerationConfig": {
+    "selectedFields": [
+      {
+        "Column": {
+          "Expression": {
+            "SourceRef": {
+              "Entity": "dimdate_gold"
+            }
+          },
+          "Property": "yyyymm"
+        }
+      },
+      {
+        "Aggregation": {
+          "Expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "factsales_gold"
+                }
+              },
+              "Property": "Tax"
+            }
+          },
+          "Function": 0
+        }
+      }
+    ],
+    "visualContainerConfigurations": [
+      {
+        "name": "c0c8f894cd0cea9a8bcc",
+        "fields": [
+          {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "dimdate_gold"
+                }
+              },
+              "Property": "yyyymm"
+            }
+          },
+          {
+            "Aggregation": {
+              "Expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "factsales_gold"
+                    }
+                  },
+                  "Property": "Tax"
+                }
+              },
+              "Function": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "ca8ef577a6725f23b1d6",
+        "fields": [
+          {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "dimdate_gold"
+                }
+              },
+              "Property": "yyyymm"
+            }
+          },
+          {
+            "Aggregation": {
+              "Expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "factsales_gold"
+                    }
+                  },
+                  "Property": "UnitPrice"
+                }
+              },
+              "Function": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "94c3e944d85fa9ec3d31",
+        "fields": [
+          {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "dimdate_gold"
+                }
+              },
+              "Property": "mmmyyyy"
+            }
+          },
+          {
+            "Aggregation": {
+              "Expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "factsales_gold"
+                    }
+                  },
+                  "Property": "Tax"
+                }
+              },
+              "Function": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "f11740aab69cd1a0e4b1",
+        "fields": [
+          {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "dimdate_gold"
+                }
+              },
+              "Property": "yyyymm"
+            }
+          },
+          {
+            "Aggregation": {
+              "Expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "factsales_gold"
+                    }
+                  },
+                  "Property": "Quantity"
+                }
+              },
+              "Function": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "4a8bb98fbeb4cfd1b59a",
+        "fields": []
+      },
+      {
+        "name": "fb0ca14081e10162d9dd",
+        "fields": []
+      },
+      {
+        "name": "919334f06b8d6e55d902",
+        "fields": []
+      },
+      {
+        "name": "74b185fc98ccc8864503",
+        "fields": []
+      },
+      {
+        "name": "13dfe55721cb651cb0c4",
+        "fields": []
+      },
+      {
+        "name": "2a73964dcf0b94d95245",
+        "fields": []
+      },
+      {
+        "name": "459addcd7e34e84aa97b",
+        "fields": []
+      },
+      {
+        "name": "e86428bd7376a39bc586",
+        "fields": [
+          {
+            "Aggregation": {
+              "Expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "factsales_gold"
+                    }
+                  },
+                  "Property": "Tax"
+                }
+              },
+              "Function": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "4bd37d823de21ee830e7",
+        "fields": [
+          {
+            "Aggregation": {
+              "Expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "factsales_gold"
+                    }
+                  },
+                  "Property": "UnitPrice"
+                }
+              },
+              "Function": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "88fde6410858ebf7498e",
+        "fields": [
+          {
+            "Aggregation": {
+              "Expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "factsales_gold"
+                    }
+                  },
+                  "Property": "Quantity"
+                }
+              },
+              "Function": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "692586ef84b96706ac6a",
+        "fields": []
+      }
+    ],
+    "layout": {
+      "related": {
+        "version": 1
+      }
+    }
+  }
+}
